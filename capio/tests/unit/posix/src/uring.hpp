@@ -46,15 +46,13 @@ TEST(UringTest, TheCqIsTwiceTheSqUnlessItsSizeIsGiven) {
 TEST(UringTest, ASetupWithFlagsCapioDoesNotServeIsRefused) {
     io_uring_params params{};
     params.flags = IORING_SETUP_SQPOLL;
-    errno        = 0;
-    EXPECT_EQ(capio_io_uring_setup(4, &params, 1), CAPIO_POSIX_SYSCALL_ERRNO);
-    EXPECT_EQ(errno, EINVAL);
-    EXPECT_EQ(capio_io_uring_setup(4, nullptr, 1), CAPIO_POSIX_SYSCALL_ERRNO);
+    EXPECT_EQ(capio_io_uring_setup(4, &params, 1), -EINVAL);
+    EXPECT_EQ(capio_io_uring_setup(4, nullptr, 1), -EINVAL);
     params.flags = 0;
-    EXPECT_EQ(capio_io_uring_setup(0, &params, 1), CAPIO_POSIX_SYSCALL_ERRNO);
+    EXPECT_EQ(capio_io_uring_setup(0, &params, 1), -EINVAL);
     // DEFER_TASKRUN needs SINGLE_ISSUER, as in the kernel
     params.flags = IORING_SETUP_DEFER_TASKRUN;
-    EXPECT_EQ(capio_io_uring_setup(4, &params, 1), CAPIO_POSIX_SYSCALL_ERRNO);
+    EXPECT_EQ(capio_io_uring_setup(4, &params, 1), -EINVAL);
 }
 
 TEST(UringTest, WhatCapioDoesNotServeOnItsFilesIsNotImplemented) {
@@ -86,10 +84,11 @@ TEST(UringTest, AnErrorOrAShortTransferBreaksAChain) {
     EXPECT_FALSE(uring_breaks_link(&sqe, 0));
 }
 
-TEST(UringTest, TheResultOfACqeIsMinusErrno) {
-    errno = ENOENT;
-    EXPECT_EQ(uring_result(CAPIO_POSIX_SYSCALL_ERRNO), -ENOENT);
+TEST(UringTest, TheResultOfACqeIsTheValueOrTheNegatedError) {
+    EXPECT_EQ(uring_result(-ENOENT), -ENOENT);
     EXPECT_EQ(uring_result(12), 12);
+    // A descriptor closed by another thread after the routing
+    EXPECT_EQ(uring_result(CAPIO_TO_KERNEL), -EBADF);
 }
 
 TEST(UringTest, TheTableKnowsTheRingsByTheirDescriptor) {
@@ -119,9 +118,7 @@ TEST(UringTest, TheTableKnowsTheRingsByTheirDescriptor) {
 }
 
 TEST(UringTest, CloseOfADescriptorThatIsNotARingIsNotDone) {
-    long result = 7;
-    EXPECT_FALSE(uring_close(123456, &result));
-    EXPECT_EQ(result, 7);
+    EXPECT_EQ(uring_close(123456), CAPIO_TO_KERNEL);
 }
 
 TEST(UringTest, TheCqesThatDoNotFitWaitInOrder) {

@@ -18,6 +18,7 @@
 #include "calf/SyscallLogger.h"
 #include "common/syscall.hpp"
 #include "utils/tid.hpp"
+#include "utils/types.hpp"
 
 // Flags that older kernel headers do not define, with their values of the kernel ABI
 #ifndef IORING_SETUP_SUBMIT_ALL
@@ -362,17 +363,17 @@ RingTable &ring_table();
 /**
  * @brief close of @p fd, if it is the descriptor of a ring: the memfd is closed, and the ring
  * removed from the table.
- * @return false if @p fd is not the descriptor of a ring, and nothing is done
+ * @return the result of the close, or CAPIO_TO_KERNEL if @p fd is not the descriptor of a ring
  */
-inline bool uring_close(const int fd, long *result) {
+inline CPResult_t uring_close(const int fd) {
     if (ring_table().find(fd) == nullptr) {
-        return false;
+        return CAPIO_TO_KERNEL;
     }
-    *result = syscall_no_intercept(SYS_close, fd); // raw result: already -errno
-    if (*result == 0 || *result == -EINTR) {       // EINTR: Linux has closed it anyway
+    const long res = syscall_no_intercept(SYS_close, fd);
+    if (res == 0 || res == -EINTR) { // EINTR: Linux has closed it anyway
         ring_table().remove(fd);
     }
-    return true;
+    return res;
 }
 
 #endif // SYS_io_uring_setup

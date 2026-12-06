@@ -5,22 +5,23 @@
 
 #include "utils/requests.hpp"
 #include "utils/tid.hpp"
+#include "utils/types.hpp"
 #if defined(SYS_io_uring_setup)
 #include "utils/uring.hpp"
 #endif
 
-int close_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5, long *result) {
+CPResult_t close_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5) {
     int fd = static_cast<int>(arg0);
     START_LOG(capio_tid(), "call(fd=%ld)", fd);
 
 #if defined(SYS_io_uring_setup)
-    if (uring_close(fd, result)) {
-        return CAPIO_POSIX_SYSCALL_SUCCESS;
+    if (const CPResult_t closed = uring_close(fd); closed != CAPIO_TO_KERNEL) {
+        return closed;
     }
 #endif
 
     if (!fd_table->contains(fd)) {
-        return CAPIO_POSIX_SYSCALL_SKIP;
+        return CAPIO_TO_KERNEL;
     }
     MEMORY_MODE({
         write_cache->flush();
@@ -30,10 +31,9 @@ int close_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long ar
     // data reaches the file server and when a full disk is reported, so the file must not be
     // committed before. The server does not count a close that failed. EINTR: Linux has closed it
     // anyway.
-    *result = fd_table->close(fd, [fd](const long res) {
+    return fd_table->close(fd, [fd](const long res) {
         close_request(fd, capio_tid(), res < 0 && res != -EINTR ? -res : 0);
     });
-    return CAPIO_POSIX_SYSCALL_SUCCESS;
 }
 
 #endif // SYS_close

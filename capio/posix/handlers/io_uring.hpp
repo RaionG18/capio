@@ -102,10 +102,10 @@ inline bool uring_ring_sizes(uint32_t entries, const io_uring_params *params, Ca
 
 /**
  * @brief io_uring_setup: a CAPIO ring, with its hidden kernel ring.
- * @return the descriptor of the ring, or CAPIO_POSIX_SYSCALL_ERRNO: EINVAL for flags CAPIO does
- * not support, the error of the kernel if it does not support io_uring
+ * @return the descriptor of the ring, or -EINVAL for flags CAPIO does not support, or the negated
+ * error of the kernel if it does not support io_uring
  */
-inline int capio_io_uring_setup(unsigned entries, io_uring_params *params, long tid) {
+inline CPResult_t capio_io_uring_setup(unsigned entries, io_uring_params *params, long tid) {
     START_LOG(tid, "call(entries=%u, params=%p)", entries, static_cast<void *>(params));
 
     const unsigned flags = params == nullptr ? 0 : params->flags;
@@ -116,15 +116,13 @@ inline int capio_io_uring_setup(unsigned entries, io_uring_params *params, long 
     if (params == nullptr || entries == 0 || (flags & ~CAPIO_URING_SETUP_FLAGS) ||
         bad_combination) {
         LOG("rejecting setup: entries=%u flags=0x%x", entries, flags);
-        errno = EINVAL;
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return -EINVAL;
     }
 
     // The ring memory lives in a memfd (see CapioRing).
-    const long memfd =
-        capio_kernel_result(syscall_no_intercept(SYS_memfd_create, "capio_uring", MFD_CLOEXEC));
+    const long memfd = syscall_no_intercept(SYS_memfd_create, "capio_uring", MFD_CLOEXEC);
     if (memfd < 0) {
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return memfd;
     }
     const int ring_fd = static_cast<int>(memfd);
 
@@ -136,9 +134,9 @@ inline int capio_io_uring_setup(unsigned entries, io_uring_params *params, long 
         params->cq_entries = ring->cq_entries;
         res = uring_layout(*ring, params, ring_fd) ? uring_kernel_setup(*ring) : -ENOMEM;
     }
-    if (capio_kernel_result(res) < 0) {
+    if (res < 0) {
         syscall_no_intercept(SYS_close, ring_fd);
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return res;
     }
 
     // No SINGLE_MMAP: the SQ and CQ are separate memfd regions.
@@ -151,9 +149,10 @@ inline int capio_io_uring_setup(unsigned entries, io_uring_params *params, long 
     return ring_fd;
 }
 
-/// @brief The res of a CQE from what a capio_* function returns: -errno for an error
-inline int32_t uring_result(off64_t res) {
-    return static_cast<int32_t>(res == CAPIO_POSIX_SYSCALL_ERRNO ? -errno : res);
+/// @brief The res of a CQE from what a capio_* function returns: the value, or the negated error.
+/// A descriptor that another thread closed after the routing is no longer CAPIO's: EBADF.
+inline int32_t uring_result(const CPResult_t &res) {
+    return static_cast<int32_t>(res.value_or(-EBADF));
 }
 
 /**
@@ -174,11 +173,12 @@ inline int32_t uring_capio_rw(const io_uring_sqe *sqe, const iovec *iov, int iov
     }
 
     off64_t saved = fd_table->offset(sqe->fd);
-    if (capio_lseek(sqe->fd, static_cast<off64_t>(sqe->off), SEEK_SET, tid) < 0) {
-        return -errno;
+    if (const CPResult_t moved = capio_lseek(sqe->fd, static_cast<off64_t>(sqe->off), SEEK_SET, tid);
+        uring_result(moved) < 0) {
+        return uring_result(moved);
     }
     int32_t res = transfer();
-    if (capio_lseek(sqe->fd, saved, SEEK_SET, tid) < 0) {
+    if (uring_result(capio_lseek(sqe->fd, saved, SEEK_SET, tid)) < 0) {
         LOG("could not restore offset %ld on fd %d", saved, sqe->fd);
     }
     return res;
@@ -250,8 +250,7 @@ inline bool uring_capio_exec(const io_uring_sqe *sqe, long tid, int32_t &res) {
                                           " on a CAPIO file");
     }
     const std::string_view path(sqe->addr != 0 ? reinterpret_cast<const char *>(sqe->addr) : "");
-    off64_t r    = CAPIO_POSIX_SYSCALL_REQUEST_SKIP;
-    long handled = 0;
+    CPResult_t r = CAPIO_TO_KERNEL;
     switch (sqe->opcode) {
     case IORING_OP_FSYNC:
         res = 0; // CAPIO commit rules give durability
@@ -293,24 +292,17 @@ inline bool uring_capio_exec(const io_uring_sqe *sqe, long tid, int32_t &res) {
         break;
     // close and rename have no capio_* function: their handlers hold the logic.
     case IORING_OP_CLOSE:
-        if (close_handler(sqe->fd, 0, 0, 0, 0, 0, &handled) == CAPIO_POSIX_SYSCALL_SKIP) {
-            return false;
-        }
-        res = static_cast<int32_t>(handled);
-        return true;
+        r = close_handler(sqe->fd, 0, 0, 0, 0, 0);
+        break;
     case IORING_OP_RENAMEAT:
-        if (renameat2_handler(sqe->fd, static_cast<long>(sqe->addr), sqe->len,
-                              static_cast<long>(sqe->addr2), sqe->rename_flags, 0,
-                              &handled) == CAPIO_POSIX_SYSCALL_SKIP) {
-            return false;
-        }
-        res = static_cast<int32_t>(handled);
-        return true;
+        r = renameat2_handler(sqe->fd, static_cast<long>(sqe->addr), sqe->len,
+                              static_cast<long>(sqe->addr2), sqe->rename_flags, 0);
+        break;
     default:
         throw CapioUnimplementedException("io_uring opcode " + std::to_string(sqe->opcode) +
                                           " on a CAPIO file");
     }
-    if (r == CAPIO_POSIX_SYSCALL_REQUEST_SKIP) {
+    if (r == CAPIO_TO_KERNEL) {
         return false;
     }
     res = uring_result(r);
@@ -443,22 +435,21 @@ inline uint32_t uring_submit(CapioRing &ring, unsigned to_submit, long tid, bool
 /**
  * @brief io_uring_enter of a CAPIO ring: submit, then wait for @p min_complete CQEs with
  * IORING_ENTER_GETEVENTS.
- * @return the number of SQEs submitted, CAPIO_POSIX_SYSCALL_REQUEST_SKIP if @p ring_fd is not a
- * CAPIO ring, or CAPIO_POSIX_SYSCALL_ERRNO
+ * @return the number of SQEs submitted, the negated error, or CAPIO_TO_KERNEL if @p ring_fd is not
+ * a CAPIO ring
  */
-inline off64_t capio_io_uring_enter(int ring_fd, unsigned to_submit, unsigned min_complete,
+inline CPResult_t capio_io_uring_enter(int ring_fd, unsigned to_submit, unsigned min_complete,
                                     unsigned flags, const UringWaitArg &wait, long tid) {
     START_LOG(tid, "call(ring_fd=%d, to_submit=%u, min_complete=%u, flags=0x%x)", ring_fd,
               to_submit, min_complete, flags);
 
     const std::shared_ptr<CapioRing> ring = ring_table().find(ring_fd);
     if (ring == nullptr) {
-        return CAPIO_POSIX_SYSCALL_REQUEST_SKIP;
+        return CAPIO_TO_KERNEL;
     }
     if (flags & ~(IORING_ENTER_GETEVENTS | IORING_ENTER_SQ_WAKEUP | IORING_ENTER_SQ_WAIT |
                   IORING_ENTER_EXT_ARG)) {
-        errno = EINVAL;
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return -EINVAL;
     }
     std::unique_lock<std::mutex> lock(ring->lock);
 
@@ -470,8 +461,7 @@ inline off64_t capio_io_uring_enter(int ring_fd, unsigned to_submit, unsigned mi
         uring_wake_waiters(*ring);
     }
     if (to_submit > 0 && queued > 0 && submitted == 0 && !uring_cq_has_space(*ring)) {
-        errno = EBUSY;
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return -EBUSY;
     }
 
     long waited = 0;
@@ -482,8 +472,7 @@ inline off64_t capio_io_uring_enter(int ring_fd, unsigned to_submit, unsigned mi
     }
     LOG("io_uring_enter: %u SQEs submitted, wait result %ld", submitted, waited);
     if (waited < 0 && submitted == 0) {
-        errno = static_cast<int>(-waited);
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return waited;
     }
     return submitted;
 }
@@ -503,16 +492,16 @@ inline bool uring_has_capio_fd(uint64_t fds, uint32_t count) {
 /**
  * @brief io_uring_register of a CAPIO ring: forwarded to the kernel ring. CAPIO files cannot be
  * registered (CapioUnimplementedException), and neither can the ring itself (EOPNOTSUPP).
- * @return what the kernel returns, CAPIO_POSIX_SYSCALL_REQUEST_SKIP if @p ring_fd is not a CAPIO
- * ring, or CAPIO_POSIX_SYSCALL_ERRNO: EOPNOTSUPP for the registration of the ring
+ * @return what the kernel returns, -EOPNOTSUPP for the registration of the ring, or
+ * CAPIO_TO_KERNEL if @p ring_fd is not a CAPIO ring
  */
-inline off64_t capio_io_uring_register(int ring_fd, unsigned opcode, void *arg, unsigned count,
+inline CPResult_t capio_io_uring_register(int ring_fd, unsigned opcode, void *arg, unsigned count,
                                        long tid) {
     START_LOG(tid, "call(ring_fd=%d, opcode=%u, nr_args=%u)", ring_fd, opcode, count);
 
     const std::shared_ptr<CapioRing> ring = ring_table().find(ring_fd);
     if (ring == nullptr) {
-        return CAPIO_POSIX_SYSCALL_REQUEST_SKIP;
+        return CAPIO_TO_KERNEL;
     }
     const std::lock_guard<std::mutex> lock(ring->lock);
 
@@ -549,14 +538,12 @@ inline off64_t capio_io_uring_register(int ring_fd, unsigned opcode, void *arg, 
     }
     if (refused) {
         LOG("register opcode %u refused", opcode);
-        errno = EOPNOTSUPP;
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return -EOPNOTSUPP;
     }
 
-    const long r = capio_kernel_result(
-        syscall_no_intercept(SYS_io_uring_register, ring->kernel.fd, opcode, arg, count));
+    const long r = syscall_no_intercept(SYS_io_uring_register, ring->kernel.fd, opcode, arg, count);
     if (r < 0) {
-        return CAPIO_POSIX_SYSCALL_ERRNO;
+        return r;
     }
     if (opcode == IORING_REGISTER_EVENTFD || opcode == IORING_REGISTER_EVENTFD_ASYNC) {
         ring->eventfd       = *static_cast<const int *>(arg);
@@ -568,36 +555,30 @@ inline off64_t capio_io_uring_register(int ring_fd, unsigned opcode, void *arg, 
 }
 
 #ifdef SYS_io_uring_setup
-int io_uring_setup_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5,
-                           long *result) {
-    const long tid = capio_tid();
-    return posix_return_value(capio_io_uring_setup(static_cast<unsigned>(arg0),
-                                                   reinterpret_cast<io_uring_params *>(arg1), tid),
-                              result);
+CPResult_t io_uring_setup_handler(long arg0, long arg1, long arg2, long arg3, long arg4,
+                                  long arg5) {
+    return capio_io_uring_setup(static_cast<unsigned>(arg0),
+                                reinterpret_cast<io_uring_params *>(arg1), capio_tid());
 }
 #endif // SYS_io_uring_setup
 
 #ifdef SYS_io_uring_enter
-int io_uring_enter_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5,
-                           long *result) {
-    const long tid = capio_tid();
+CPResult_t io_uring_enter_handler(long arg0, long arg1, long arg2, long arg3, long arg4,
+                                  long arg5) {
     const UringWaitArg wait{static_cast<unsigned>(arg3) & IORING_ENTER_EXT_ARG,
                             reinterpret_cast<const void *>(arg4), static_cast<size_t>(arg5)};
-    return posix_return_value(
-        capio_io_uring_enter(static_cast<int>(arg0), static_cast<unsigned>(arg1),
-                             static_cast<unsigned>(arg2), static_cast<unsigned>(arg3), wait, tid),
-        result);
+    return capio_io_uring_enter(static_cast<int>(arg0), static_cast<unsigned>(arg1),
+                                static_cast<unsigned>(arg2), static_cast<unsigned>(arg3), wait,
+                                capio_tid());
 }
 #endif // SYS_io_uring_enter
 
 #ifdef SYS_io_uring_register
-int io_uring_register_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5,
-                              long *result) {
-    const long tid = capio_tid();
-    return posix_return_value(
-        capio_io_uring_register(static_cast<int>(arg0), static_cast<unsigned>(arg1),
-                                reinterpret_cast<void *>(arg2), static_cast<unsigned>(arg3), tid),
-        result);
+CPResult_t io_uring_register_handler(long arg0, long arg1, long arg2, long arg3, long arg4,
+                                     long arg5) {
+    return capio_io_uring_register(static_cast<int>(arg0), static_cast<unsigned>(arg1),
+                                   reinterpret_cast<void *>(arg2), static_cast<unsigned>(arg3),
+                                   capio_tid());
 }
 #endif // SYS_io_uring_register
 

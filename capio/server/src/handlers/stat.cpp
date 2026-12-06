@@ -1,3 +1,4 @@
+#include "common/requests.hpp"
 #include "handlers.hpp"
 
 #include <chrono>
@@ -20,8 +21,8 @@
 #include "utils/common.hpp"
 #include "utils/fs_root.hpp"
 #include "utils/server_state.hpp"
+#include "utils/thread_manager.hpp"
 #include "utils/types.hpp"
-#include "utils/waiter.hpp"
 
 void wait_for_file_completion(int tid, const std::filesystem::path &path) {
     START_LOG(gettid(), "call(tid=%d, path=%s)", tid, path.c_str());
@@ -63,7 +64,9 @@ void reply_stat(int tid, const std::filesystem::path &path) {
             } else {
                 LOG("File found but not ready yet. Starting a thread to wait for file %s",
                     path.c_str());
-                spawn_waiter(wait_for_file_completion, tid, std::filesystem::path(path));
+                thread_manager().startWaiter(thread_name("stat", path, tid, "its commit"),
+                                             wait_for_file_completion, tid,
+                                             std::filesystem::path(path));
             }
             return;
         }
@@ -98,7 +101,7 @@ void stat_handler(const char *const str) {
     }
     const std::string path = request_text(tid, str, consumed);
     if (CapioCLEngine::get().isExcluded(path)) {
-        client_manager->replyToClient(tid, CAPIO_POSIX_SYSCALL_REQUEST_SKIP);
+        client_manager->replyToClient(tid, CAPIO_REPLY_EXCLUDED);
         return;
     }
     reply_stat(tid, path);
@@ -134,7 +137,7 @@ void consent_handler(const char *const str) {
             return;
         }
     }
-    spawn_waiter([path, tid] {
+    thread_manager().startWaiter(thread_name("stat", path, tid, "its consent"), [path, tid] {
         client_manager->replyToClient(tid, fs_storage_manager->waitForConsent(path));
     });
 }

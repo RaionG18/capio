@@ -1,8 +1,6 @@
 #ifndef CAPIO_FS_STORAGE_MANAGER_HPP
 #define CAPIO_FS_STORAGE_MANAGER_HPP
 
-#include <atomic>
-#include <chrono>
 #include <filesystem>
 #include <map>
 #include <mutex>
@@ -56,9 +54,6 @@ class FsStorageManager {
     };
     std::map<std::pair<pid_t, int>, Listing> _listings;
     std::mutex _listings_mutex;
-
-    /// @brief Closes of on_close:N being counted on background threads
-    std::atomic<int> _pending_counts{0};
 
     /// @brief Apply on_close to @p n_closes more closes of @p path. Never blocks.
     void applyOnClose(const std::filesystem::path &path, long n_closes);
@@ -131,6 +126,9 @@ class FsStorageManager {
 
     /**
      * @brief Thread @p tid of process @p pid closed its descriptor @p fd
+     * @param tid
+     * @param pid
+     * @param fd
      * @param error what the close failed with, 0 if it worked
      */
     void closed(pid_t tid, pid_t pid, int fd, int error);
@@ -144,6 +142,9 @@ class FsStorageManager {
     /**
      * @brief @p tid has renamed @p from to @p to. Everything known about the file (or about the
      * files in the directory) moves to the new name, then the new name's commit rule is applied.
+     * @param tid
+     * @param from the old name
+     * @param to the new name
      * @param from_capio whether @p from is inside CAPIO_DIR
      * @param to_capio whether @p to is inside CAPIO_DIR
      */
@@ -185,10 +186,6 @@ class FsStorageManager {
      * @return 1 if that holds from now on, 0 if @p path is not declared
      */
     [[nodiscard]] off64_t waitForConsent(const std::filesystem::path &path) const;
-
-    /// @brief Wait, at most @p timeout, for the closes still being counted: a count lost at exit
-    /// would leave the file uncommitted for the servers that start later
-    void waitForPendingCounts(std::chrono::milliseconds timeout) const;
 };
 
 #endif // CAPIO_FS_STORAGE_MANAGER_HPP

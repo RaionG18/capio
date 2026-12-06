@@ -15,8 +15,7 @@
 #include "utils/uring.hpp"
 #endif
 
-int close_range_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5,
-                        long *result) {
+CPResult_t close_range_handler(long arg0, long arg1, long arg2, long arg3, long arg4, long arg5) {
     const auto first                  = static_cast<unsigned>(arg0);
     const auto last                   = static_cast<unsigned>(arg1);
     [[maybe_unused]] const auto flags = static_cast<unsigned>(arg2); // FS variant, and the log
@@ -33,16 +32,16 @@ int close_range_handler(long arg0, long arg1, long arg2, long arg3, long arg4, l
         // The rings it closes leave the table (see RingTable)
         if (const auto rings = ring_table().fdsBetween(first, last);
             !rings.empty() && (flags & CLOSE_RANGE_CLOEXEC) == 0) {
-            *result = syscall_no_intercept(SYS_close_range, first, last, flags);
-            if (*result == 0) {
+            const long res = syscall_no_intercept(SYS_close_range, first, last, flags);
+            if (res == 0) {
                 for (const int ring : rings) {
                     ring_table().remove(ring);
                 }
             }
-            return CAPIO_POSIX_SYSCALL_SUCCESS;
+            return res;
         }
 #endif
-        return CAPIO_POSIX_SYSCALL_SKIP;
+        return CAPIO_TO_KERNEL;
     }
     MEMORY_MODE({ throw CapioUnimplementedException("close_range"); })
     FS_MODE({
@@ -54,11 +53,10 @@ int close_range_handler(long arg0, long arg1, long arg2, long arg3, long arg4, l
                 errors.emplace(fd, flush_capio_fd(fd));
             }
         }
-        *result = fd_table->closeRange(first, last, flags, [&errors](const int fd) {
+        return fd_table->closeRange(first, last, flags, [&errors](const int fd) {
             const auto error = errors.find(fd);
             close_request(fd, capio_tid(), error == errors.end() ? 0 : error->second);
         });
-        return CAPIO_POSIX_SYSCALL_SUCCESS;
     })
 }
 
