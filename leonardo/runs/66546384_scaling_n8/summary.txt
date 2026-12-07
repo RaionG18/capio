@@ -1,0 +1,11 @@
+== 66546384_scaling_n8
+test    config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps     cons_agg_MBps     e2e_s          e2e_MBps        verified 
+strong  capio      io_uring  8      4      cross      seq   256K   32  0    3     8707.7 ± 930.3    5963.1 ± 206.9                                   2048/2048
+strong  capio      posix     8      4      cross      seq   256K   32  0    3     13043.5 ± 2180.6  6012.6 ± 157.8                                   2048/2048
+strong  fs-lustre  posix     8      4      cross      seq   256K   32  0    3     15602.1 ± 536.4   2939.7 ± 207.7                                   2048/2048
+weak    capio      io_uring  8      4      cross      conc  256K   32  0    3     9245.1 ± 339.3                      2.958 ± 0.061  5809.8 ± 119.7  2048/2048
+weak    capio      io_uring  8      4      cross      seq   256K   32  0    3     9118.5 ± 122.3    5756.1 ± 123.2                                   2048/2048
+weak    capio      posix     8      4      cross      conc  256K   32  0    3     13098.7 ± 798.2                     3.280 ± 0.063  5238.9 ± 102.1  2048/2048
+weak    capio      posix     8      4      cross      seq   256K   32  0    3     11888.5 ± 2323.4  6273.0 ± 241.2                                   2048/2048
+weak    fs-lustre  posix     8      4      cross      seq   256K   32  0    3     13693.8 ± 2016.0  2827.3 ± 367.9                                   2048/2048
+weak    fs-tmp     posix     8      4      local      seq   256K   32  0    3     19692.1 ± 167.7   63404.2 ± 2315.4                                 2048/2048

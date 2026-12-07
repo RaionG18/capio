@@ -1,0 +1,21 @@
+== 66546071_preflight
+test       config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps  cons_agg_MBps  e2e_s  e2e_MBps  verified
+preflight  capio      io_uring  1      1      local      conc  256K   32  0    1     99.2                          0.340  98.7      8/8     
+preflight  capio      io_uring  1      1      local      seq   4K     32  0    1     49.7           40.6                            8/8     
+preflight  capio      io_uring  1      1      local      seq   256K   1   0    1     62.3           65.2                            8/8     
+preflight  capio      io_uring  1      1      local      seq   256K   32  1    1     100.6          115.9                           8/8     
+preflight  capio      io_uring  1      1      local      seq   256K   64  0    1     57.4           67.8                            8/8     
+preflight  capio      io_uring  1      32     local      seq   256K   32  0    1     647.5          768.4                           256/256 
+preflight  capio      io_uring  2      8      cross      conc  256K   32  0    1     628.5                         1.140  470.9     128/128 
+preflight  capio      io_uring  2      8      local      conc  256K   32  0    1     535.4                         1.061  506.2     128/128 
+preflight  capio      io_uring  4      4      cross      conc  256K   32  0    1     600.9                         1.043  514.5     128/128 
+preflight  capio      io_uring  8      4      cross      conc  256K   32  0    1     1068.6                        1.536  699.0     256/256 
+preflight  capio      io_uring  8      4      cross      seq   256K   32  0    1     969.2          684.3                           256/256 
+preflight  capio      posix     1      1      local      seq   4K     32  0    1     58.3           70.9                            8/8     
+preflight  capio      posix     1      32     local      seq   256K   32  0    1     700.9          820.6                           256/256 
+preflight  capio      posix     2      8      cross      conc  256K   32  0    1     675.3                         1.232  435.9     128/128 
+preflight  capio      posix     4      4      cross      conc  256K   32  0    1     421.2                         1.477  363.6     128/128 
+preflight  capio      posix     8      4      cross      conc  256K   32  0    1     838.4                         1.580  679.6     256/256 
+preflight  fs-lustre  posix     1      32     local      seq   256K   32  0    1     753.3          1115.9                          256/256 
+preflight  fs-lustre  posix     8      4      cross      seq   256K   32  0    1     1330.9         776.7                           256/256 
+preflight  fs-tmp     posix     1      32     local      seq   256K   32  0    1     1911.6         2985.3                          256/256 

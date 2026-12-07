@@ -1,0 +1,11 @@
+run_id,exp,test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,rep,node_rank,host,cpu_user_s,cpu_sys_s,vmhwm_kb,peak_rss_kb,peak_shmem_kb,peak_devshm_kb
+66556722_resources_check,e001_capio_posix_n2_p4_cross_seq_c256K_q32_r1,resources_check,capio,posix,2,4,cross,seq,64,8388608,262144,32,0,1,0,lrdn4632,1.27,2.53,4263156,4263116,20720,10488
+66556722_resources_check,e001_capio_posix_n2_p4_cross_seq_c256K_q32_r1,resources_check,capio,posix,2,4,cross,seq,64,8388608,262144,32,0,1,1,lrdn4635,1.26,2.85,4262112,4229516,20796,10488
+66556722_resources_check,e002_capio_io_uring_n2_p4_cross_seq_c256K_q32_r1,resources_check,capio,io_uring,2,4,cross,seq,64,8388608,262144,32,0,1,0,lrdn4632,1.19,2.56,4262980,4077984,20724,10488
+66556722_resources_check,e002_capio_io_uring_n2_p4_cross_seq_c256K_q32_r1,resources_check,capio,io_uring,2,4,cross,seq,64,8388608,262144,32,0,1,1,lrdn4635,1.36,2.72,4254812,4181052,20796,10488
+66556722_resources_check,e004_capio_posix_n2_p1_cross_seq_c1M_q32_r1,big_default,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,0,lrdn4632,9.42,31.88,29370024,29325408,5284,2724
+66556722_resources_check,e004_capio_posix_n2_p1_cross_seq_c1M_q32_r1,big_default,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,1,lrdn4635,8.42,31.94,31465580,30297380,5284,2724
+66556722_resources_check,e005_capio_posix_n2_p1_cross_seq_c1M_q32_r1,big_prefetch1G,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,0,lrdn4632,13.79,42.25,28321212,27125028,5284,2724
+66556722_resources_check,e005_capio_posix_n2_p1_cross_seq_c1M_q32_r1,big_prefetch1G,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,1,lrdn4635,12.79,41.36,29368508,27732236,5284,2724
+66556722_resources_check,e006_capio_io_uring_n2_p1_cross_seq_c1M_q32_r1,big_prefetch1G,capio,io_uring,2,1,cross,seq,1,10737418240,1048576,32,0,1,0,lrdn4632,12.27,40.69,29369776,27868144,5284,2724
+66556722_resources_check,e006_capio_io_uring_n2_p1_cross_seq_c1M_q32_r1,big_prefetch1G,capio,io_uring,2,1,cross,seq,1,10737418240,1048576,32,0,1,1,lrdn4635,10.47,37.32,28319904,27714288,5284,2724

@@ -1,0 +1,11 @@
+== 66556756_seek_test
+test       config  engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps  cons_agg_MBps  e2e_s  e2e_MBps  verified
+seek_test  capio   io_uring  1      1      local      seq   4K     32  0    5     171.6 ± 24.1   108.3 ± 6.7                     64/64   
+seek_test  capio   io_uring  1      1      local      seq   4K     32  1    5     454.7 ± 10.4   802.5 ± 74.2                    64/64   
+seek_test  capio   io_uring  1      1      local      seq   64K    32  0    5     299.6 ± 6.4    541.9 ± 134.7                   64/64   
+seek_test  capio   io_uring  1      1      local      seq   64K    32  1    5     438.4 ± 4.1    762.9 ± 32.6                    64/64   
+seek_test  capio   io_uring  1      1      local      seq   256K   32  0    5     357.0 ± 16.5   709.8 ± 28.9                    64/64   
+seek_test  capio   io_uring  1      1      local      seq   256K   32  1    5     373.9 ± 23.0   814.5 ± 8.8                     64/64   
+seek_test  capio   posix     1      1      local      seq   4K     32  0    5     485.7 ± 15.6   853.4 ± 69.2                    64/64   
+seek_test  capio   posix     1      1      local      seq   64K    32  0    5     510.7 ± 12.9   865.8 ± 69.7                    64/64   
+seek_test  capio   posix     1      1      local      seq   256K   32  0    5     514.7 ± 13.2   888.8 ± 78.6                    64/64   

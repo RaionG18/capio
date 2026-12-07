@@ -1,0 +1,22 @@
+== 66556733_single_node
+test         config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps  cons_agg_MBps  e2e_s          e2e_MBps     verified
+single_node  capio      io_uring  1      1      local      conc  256K   32  0    5     387.3 ± 8.9                   1.390 ± 0.032  386.4 ± 8.8  64/64   
+single_node  capio      io_uring  1      1      local      seq   4K     32  0    3     162.1 ± 25.9   107.4 ± 3.0                                64/64   
+single_node  capio      io_uring  1      1      local      seq   64K    32  0    3     375.4 ± 14.8   671.1 ± 7.5                                64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   1   0    3     422.1 ± 2.7    934.1 ± 5.1                                64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   4   0    3     398.3 ± 16.7   878.6 ± 81.8                               64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   16  0    3     391.7 ± 15.1   882.4 ± 51.0                               64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   32  0    5     389.1 ± 12.3   862.8 ± 66.4                               64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   32  1    3     416.7 ± 5.2    911.5 ± 72.1                               64/64   
+single_node  capio      io_uring  1      1      local      seq   256K   64  0    3     394.4 ± 11.0   898.6 ± 4.3                                64/64   
+single_node  capio      io_uring  1      1      local      seq   1M     32  0    3     403.7 ± 6.1    946.0 ± 54.7                               64/64   
+single_node  capio      posix     1      1      local      conc  256K   32  0    5     528.2 ± 8.4                   1.017 ± 0.016  528.1 ± 8.1  64/64   
+single_node  capio      posix     1      1      local      seq   4K     32  0    3     506.9 ± 19.3   993.0 ± 90.2                               64/64   
+single_node  capio      posix     1      1      local      seq   64K    32  0    3     514.8 ± 14.6   953.6 ± 94.0                               64/64   
+single_node  capio      posix     1      1      local      seq   256K   32  0    5     524.7 ± 10.3   1043.8 ± 8.1                               64/64   
+single_node  capio      posix     1      1      local      seq   1M     32  0    3     514.7 ± 13.4   1014.1 ± 51.6                              64/64   
+single_node  fs-lustre  posix     1      1      local      seq   256K   32  0    5     531.0 ± 23.5   2148.0 ± 88.9                              64/64   
+single_node  fs-tmp     posix     1      1      local      seq   4K     32  0    3     619.4 ± 2.1    2347.6 ± 43.3                              64/64   
+single_node  fs-tmp     posix     1      1      local      seq   64K    32  0    3     637.5 ± 3.4    2466.0 ± 27.9                              64/64   
+single_node  fs-tmp     posix     1      1      local      seq   256K   32  0    5     641.2 ± 1.8    2424.3 ± 50.2                              64/64   
+single_node  fs-tmp     posix     1      1      local      seq   1M     32  0    3     642.4 ± 0.6    2121.1 ± 22.6                              64/64   

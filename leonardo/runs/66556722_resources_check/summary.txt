@@ -1,0 +1,8 @@
+== 66556722_resources_check
+test             config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps  cons_agg_MBps  e2e_s  e2e_MBps  verified
+big_default      capio      posix     2      1      cross      seq   1M     32  0    1     887.1          624.6                           2/2     
+big_prefetch1G   capio      io_uring  2      1      cross      seq   1M     32  0    1     654.0          372.7                           2/2     
+big_prefetch1G   capio      posix     2      1      cross      seq   1M     32  0    1     837.5          338.0                           2/2     
+resources_check  capio      io_uring  2      4      cross      seq   256K   32  0    1     1842.4         1503.0                          512/512 
+resources_check  capio      posix     2      4      cross      seq   256K   32  0    1     2954.4         1353.2                          512/512 
+resources_check  fs-lustre  posix     2      4      cross      seq   256K   32  0    1     3238.0         982.0                           512/512 

@@ -1,0 +1,17 @@
+run_id,exp,test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,rep,node_rank,host,cpu_user_s,cpu_sys_s,vmhwm_kb,peak_rss_kb,peak_shmem_kb,peak_devshm_kb
+66556729_paper_sizes_1k,e002_capio_posix_n2_p1_cross_seq_c1K_q32_r1,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,1,0,lrdn4941,71.16,141.50,20593244,20593220,5304,2724
+66556729_paper_sizes_1k,e002_capio_posix_n2_p1_cross_seq_c1K_q32_r1,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,1,1,lrdn4944,35.71,75.08,20592928,20490736,5304,2724
+66556729_paper_sizes_1k,e003_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r1,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,1,0,lrdn4941,63.48,122.21,20593384,20491176,5304,2724
+66556729_paper_sizes_1k,e003_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r1,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,1,1,lrdn4944,26.61,59.64,20593040,20593016,5304,2724
+66556729_paper_sizes_1k,e004_capio_io_uring_n2_p1_cross_seq_c1K_q32_r1,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,0,1,0,lrdn4941,277.54,318.58,20590724,20488544,2784,2724
+66556729_paper_sizes_1k,e004_capio_io_uring_n2_p1_cross_seq_c1K_q32_r1,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,0,1,1,lrdn4944,190.21,196.97,20590216,20590192,2784,2724
+66556729_paper_sizes_1k,e006_capio_posix_n2_p1_cross_seq_c1K_q32_r2,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,2,0,lrdn4941,30.44,67.22,20593004,20490816,5304,2724
+66556729_paper_sizes_1k,e006_capio_posix_n2_p1_cross_seq_c1K_q32_r2,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,2,1,lrdn4944,13.40,36.21,20695420,20490800,5304,2724
+66556729_paper_sizes_1k,e007_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r2,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,2,0,lrdn4941,39.62,82.92,20695684,20491064,5304,2724
+66556729_paper_sizes_1k,e007_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r2,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,2,1,lrdn4944,34.40,72.52,20592968,20490536,5304,2724
+66556729_paper_sizes_1k,e008_capio_io_uring_n2_p1_cross_seq_c1K_q32_r2,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,0,2,0,lrdn4941,279.05,312.51,20590728,20488536,2784,2724
+66556729_paper_sizes_1k,e008_capio_io_uring_n2_p1_cross_seq_c1K_q32_r2,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,0,2,1,lrdn4944,180.88,181.98,20590492,20590488,2784,2724
+66556729_paper_sizes_1k,e010_capio_posix_n2_p1_cross_seq_c1K_q32_r3,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,3,0,lrdn4941,27.43,59.87,20695616,20490992,5304,2724
+66556729_paper_sizes_1k,e010_capio_posix_n2_p1_cross_seq_c1K_q32_r3,paper_sizes_1k,capio,posix,2,1,cross,seq,100,104857600,1024,32,0,3,1,lrdn4944,12.81,33.12,20592984,20388388,5304,2724
+66556729_paper_sizes_1k,e011_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r3,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,3,0,lrdn4941,58.50,115.46,20593184,20569132,5304,2724
+66556729_paper_sizes_1k,e011_capio_io_uring_n2_p1_cross_seq_c1K_q32_pos_r3,paper_sizes_1k,capio,io_uring,2,1,cross,seq,100,104857600,1024,32,1,3,1,lrdn4944,36.08,72.54,20592928,20575504,5304,2724

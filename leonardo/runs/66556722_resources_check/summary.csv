@@ -1,0 +1,7 @@
+test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,reps,prod_agg_MBps,cons_agg_MBps,prod_proc_MBps,cons_proc_MBps,e2e_s,e2e_MBps,verified
+big_default,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,887.1,624.6,456.1,317.5,,,2/2
+big_prefetch1G,capio,io_uring,2,1,cross,seq,1,10737418240,1048576,32,0,1,654.0,372.7,341.9,218.1,,,2/2
+big_prefetch1G,capio,posix,2,1,cross,seq,1,10737418240,1048576,32,0,1,837.5,338.0,441.7,197.2,,,2/2
+resources_check,capio,io_uring,2,4,cross,seq,64,8388608,262144,32,0,1,1842.4,1503.0,302.0,221.4,,,512/512
+resources_check,capio,posix,2,4,cross,seq,64,8388608,262144,32,0,1,2954.4,1353.2,570.9,205.4,,,512/512
+resources_check,fs-lustre,posix,2,4,cross,seq,64,8388608,262144,32,0,1,3238.0,982.0,447.9,154.3,,,512/512
