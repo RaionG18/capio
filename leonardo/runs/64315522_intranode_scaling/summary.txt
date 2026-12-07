@@ -1,0 +1,26 @@
+== 64315522_intranode_scaling
+test               config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps    cons_agg_MBps    e2e_s  e2e_MBps  verified 
+intranode_scaling  capio      io_uring  1      1      local      seq   256K   32  0    3     390.7 ± 8.7      886.7 ± 56.2                      64/64    
+intranode_scaling  capio      io_uring  1      2      local      seq   256K   32  0    3     696.9 ± 1.5      1610.8 ± 108.0                    128/128  
+intranode_scaling  capio      io_uring  1      4      local      seq   256K   32  0    3     1205.1 ± 56.6    2696.6 ± 175.2                    256/256  
+intranode_scaling  capio      io_uring  1      8      local      seq   256K   32  0    3     1891.4 ± 57.7    4297.7 ± 209.8                    512/512  
+intranode_scaling  capio      io_uring  1      16     local      seq   256K   32  0    3     2157.3 ± 20.8    4897.5 ± 32.8                     1024/1024
+intranode_scaling  capio      io_uring  1      32     local      seq   256K   32  0    3     2183.5 ± 21.6    4617.9 ± 207.8                    2048/2048
+intranode_scaling  capio      posix     1      1      local      seq   256K   32  0    3     501.8 ± 58.1     1056.6 ± 9.0                      64/64    
+intranode_scaling  capio      posix     1      2      local      seq   256K   32  0    3     1014.5 ± 2.4     1758.8 ± 28.4                     128/128  
+intranode_scaling  capio      posix     1      4      local      seq   256K   32  0    3     1882.6 ± 13.9    3524.0 ± 11.0                     256/256  
+intranode_scaling  capio      posix     1      8      local      seq   256K   32  0    3     2141.8 ± 62.6    4830.2 ± 137.3                    512/512  
+intranode_scaling  capio      posix     1      16     local      seq   256K   32  0    3     2315.6 ± 31.4    5168.8 ± 33.4                     1024/1024
+intranode_scaling  capio      posix     1      32     local      seq   256K   32  0    3     2405.5 ± 10.2    5265.1 ± 23.5                     2048/2048
+intranode_scaling  fs-lustre  posix     1      1      local      seq   256K   32  0    3     468.4 ± 110.6    2162.4 ± 65.7                     64/64    
+intranode_scaling  fs-lustre  posix     1      2      local      seq   256K   32  0    3     1007.2 ± 74.4    4022.0 ± 216.0                    128/128  
+intranode_scaling  fs-lustre  posix     1      4      local      seq   256K   32  0    3     2041.0 ± 110.4   7580.9 ± 58.8                     256/256  
+intranode_scaling  fs-lustre  posix     1      8      local      seq   256K   32  0    3     4008.5 ± 21.2    13770.8 ± 62.1                    512/512  
+intranode_scaling  fs-lustre  posix     1      16     local      seq   256K   32  0    3     6570.5 ± 234.1   23928.3 ± 298.9                   1024/1024
+intranode_scaling  fs-lustre  posix     1      32     local      seq   256K   32  0    3     10503.8 ± 130.0  38264.9 ± 985.9                   2048/2048
+intranode_scaling  fs-tmp     posix     1      1      local      seq   256K   32  0    3     636.3 ± 3.3      2396.4 ± 85.9                     64/64    
+intranode_scaling  fs-tmp     posix     1      2      local      seq   256K   32  0    3     1260.3 ± 5.6     4445.7 ± 246.7                    128/128  
+intranode_scaling  fs-tmp     posix     1      4      local      seq   256K   32  0    3     2486.0 ± 11.3    8181.2 ± 33.9                     256/256  
+intranode_scaling  fs-tmp     posix     1      8      local      seq   256K   32  0    3     4881.6 ± 12.3    15745.8 ± 52.4                    512/512  
+intranode_scaling  fs-tmp     posix     1      16     local      seq   256K   32  0    3     9408.6 ± 29.4    28036.6 ± 235.8                   1024/1024
+intranode_scaling  fs-tmp     posix     1      32     local      seq   256K   32  0    3     17450.8 ± 39.3   46157.9 ± 263.0                   2048/2048

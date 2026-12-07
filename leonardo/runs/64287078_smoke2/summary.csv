@@ -1,0 +1,10 @@
+test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,reps,prod_agg_MBps,cons_agg_MBps,prod_proc_MBps,cons_proc_MBps,e2e_s,e2e_MBps,verified
+smoke2,capio,io_uring,2,1,cross,conc,8,4194304,262144,32,0,1,162.6,,355.6,21.9,0.445,150.6,16/16
+smoke2,capio,io_uring,2,1,cross,seq,8,4194304,262144,32,0,1,153.7,84.6,406.8,74.7,,,16/16
+smoke2,capio,io_uring,2,1,local,conc,8,4194304,262144,32,0,1,100.0,,157.8,20.1,0.673,99.7,16/16
+smoke2,capio,io_uring,2,1,local,seq,8,4194304,262144,32,0,1,156.6,146.7,295.0,1302.8,,,16/16
+smoke2,capio,posix,2,1,cross,conc,8,4194304,262144,32,0,1,111.8,,288.6,22.7,0.583,115.1,16/16
+smoke2,capio,posix,2,1,cross,seq,8,4194304,262144,32,0,1,175.4,112.6,568.8,156.6,,,16/16
+smoke2,capio,posix,2,1,local,conc,8,4194304,262144,32,0,1,179.2,,586.2,23.2,0.362,185.2,16/16
+smoke2,capio,posix,2,1,local,seq,8,4194304,262144,32,0,1,9.4,187.8,112.2,1852.9,,,16/16
+smoke2,fs-lustre,posix,2,1,cross,seq,8,4194304,262144,32,0,1,205.7,97.1,286.5,90.8,,,16/16

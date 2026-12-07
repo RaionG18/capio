@@ -1,0 +1,12 @@
+== 64287079_cross_node_ib
+test           config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps   cons_agg_MBps   e2e_s           e2e_MBps      verified 
+cross_node_ib  capio      io_uring  2      1      cross      conc  256K   32  0    5     589.3 ± 71.0                    1.892 ± 0.196   573.1 ± 67.8  128/128  
+cross_node_ib  capio      io_uring  2      1      cross      seq   256K   32  0    5     711.4 ± 107.9   486.2 ± 52.4                                  128/128  
+cross_node_ib  capio      io_uring  2      8      cross      conc  256K   32  0    5     572.6 ± 32.4                    15.929 ± 0.651  540.0 ± 22.4  1024/1024
+cross_node_ib  capio      io_uring  2      8      cross      seq   256K   32  0    5     2920.0 ± 360.0  1748.8 ± 47.5                                 1024/1024
+cross_node_ib  capio      posix     2      1      cross      conc  256K   32  0    5     740.8 ± 11.1                    1.582 ± 0.092   680.8 ± 41.2  128/128  
+cross_node_ib  capio      posix     2      1      cross      seq   256K   32  0    5     815.6 ± 228.2   487.4 ± 112.7                                 128/128  
+cross_node_ib  capio      posix     2      8      cross      conc  256K   32  0    5     1262.2 ± 213.9                  10.751 ± 0.828  803.2 ± 68.1  1024/1024
+cross_node_ib  capio      posix     2      8      cross      seq   256K   32  0    5     2950.9 ± 817.4  1825.7 ± 92.8                                 1024/1024
+cross_node_ib  fs-lustre  posix     2      1      cross      seq   256K   32  0    5     1010.9 ± 84.4   382.1 ± 98.9                                  128/128  
+cross_node_ib  fs-lustre  posix     2      8      cross      seq   256K   32  0    5     7679.8 ± 211.8  2854.5 ± 457.3                                1024/1024

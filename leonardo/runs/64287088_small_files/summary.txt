@@ -1,0 +1,35 @@
+== 64287088_small_files
+test            config     engine    nodes  pairs  placement  mode  chunk  qd  pos  reps  prod_agg_MBps  cons_agg_MBps  e2e_s           e2e_MBps   verified 
+files_per_pair  capio      io_uring  2      1      cross      conc  4K     32  0    3     1.0 ± 0.2                     2.197 ± 0.407   1.0 ± 0.2  500/500  
+files_per_pair  capio      io_uring  2      1      cross      conc  4K     32  0    3     1.0 ± 0.5                     4.586 ± 1.923   1.0 ± 0.5  1000/1000
+files_per_pair  capio      io_uring  2      1      cross      conc  4K     32  0    3     1.3 ± 0.3                     6.802 ± 1.372   1.2 ± 0.3  2000/2000
+files_per_pair  capio      io_uring  2      1      cross      seq   4K     32  0    3     1.6 ± 0.5      2.9 ± 1.2                                 500/500  
+files_per_pair  capio      io_uring  2      1      cross      seq   4K     32  0    3     4.2 ± 0.9      5.1 ± 1.6                                 1000/1000
+files_per_pair  capio      io_uring  2      1      cross      seq   4K     32  0    3     6.2 ± 1.0      8.9 ± 1.7                                 2000/2000
+files_per_pair  capio      io_uring  2      1      cross      seq   4K     32  0    3     10.6 ± 3.4     13.8 ± 0.7                                4000/4000
+files_per_pair  capio      io_uring  2      1      cross      seq   4K     32  0    3     13.9 ± 1.5     17.5 ± 4.3                                8000/8000
+files_per_pair  capio      posix     2      1      cross      conc  4K     32  0    3     0.9 ± 0.2                     2.324 ± 0.470   0.9 ± 0.2  500/500  
+files_per_pair  capio      posix     2      1      cross      conc  4K     32  0    3     1.0 ± 0.4                     4.830 ± 2.116   1.0 ± 0.4  1000/1000
+files_per_pair  capio      posix     2      1      cross      conc  4K     32  0    3     0.8 ± 0.1                     10.469 ± 0.886  0.8 ± 0.1  2000/2000
+files_per_pair  capio      posix     2      1      cross      seq   4K     32  0    3     2.4 ± 0.4      2.8 ± 0.7                                 500/500  
+files_per_pair  capio      posix     2      1      cross      seq   4K     32  0    3     3.4 ± 0.7      6.1 ± 1.4                                 1000/1000
+files_per_pair  capio      posix     2      1      cross      seq   4K     32  0    3     5.2 ± 2.0      7.1 ± 4.3                                 2000/2000
+files_per_pair  capio      posix     2      1      cross      seq   4K     32  0    3     8.0 ± 0.7      9.7 ± 5.0                                 4000/4000
+files_per_pair  capio      posix     2      1      cross      seq   4K     32  0    3     12.9 ± 4.0     20.2 ± 5.8                                8000/8000
+files_per_pair  fs-lustre  posix     2      1      cross      seq   4K     32  0    3     0.7 ± 0.1      0.4 ± 0.0                                 500/500  
+files_per_pair  fs-lustre  posix     2      1      cross      seq   4K     32  0    3     1.4 ± 1.1      0.5 ± 0.2                                 1000/1000
+files_per_pair  fs-lustre  posix     2      1      cross      seq   4K     32  0    3     1.8 ± 1.0      0.5 ± 0.1                                 2000/2000
+files_per_pair  fs-lustre  posix     2      1      cross      seq   4K     32  0    3     1.4 ± 1.0      0.5 ± 0.1                                 4000/4000
+files_per_pair  fs-lustre  posix     2      1      cross      seq   4K     32  0    3     0.8 ± 0.0      0.4 ± 0.0                                 8000/8000
+pairs           capio      io_uring  2      1      cross      seq   4K     32  0    3     2.0 ± 0.3      2.6 ± 0.8                                 500/500  
+pairs           capio      io_uring  2      2      cross      seq   4K     32  0    3     2.3 ± 1.8      6.1 ± 1.0                                 1000/1000
+pairs           capio      io_uring  2      4      cross      seq   4K     32  0    3     3.4 ± 1.4      8.7 ± 1.4                                 2000/2000
+pairs           capio      io_uring  2      8      cross      seq   4K     32  0    3     4.1 ± 1.9      14.1 ± 2.0                                4000/4000
+pairs           capio      posix     2      1      cross      seq   4K     32  0    3     2.6 ± 0.9      3.0 ± 0.6                                 500/500  
+pairs           capio      posix     2      2      cross      seq   4K     32  0    3     3.3 ± 2.3      4.7 ± 1.9                                 1000/1000
+pairs           capio      posix     2      4      cross      seq   4K     32  0    3     5.2 ± 1.5      9.8 ± 2.3                                 2000/2000
+pairs           capio      posix     2      8      cross      seq   4K     32  0    1     9.6            12.3                                      4000/4000
+pairs           fs-lustre  posix     2      1      cross      seq   4K     32  0    3     0.7 ± 0.1      0.4 ± 0.0                                 500/500  
+pairs           fs-lustre  posix     2      2      cross      seq   4K     32  0    3     1.9 ± 1.6      0.9 ± 0.1                                 1000/1000
+pairs           fs-lustre  posix     2      4      cross      seq   4K     32  0    3     3.5 ± 2.8      1.5 ± 0.2                                 2000/2000
+pairs           fs-lustre  posix     2      8      cross      seq   4K     32  0    3     5.1 ± 5.3      3.0 ± 0.5                                 4000/4000

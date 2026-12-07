@@ -59,3 +59,11 @@ cmake_test_discovery*.json
 .devcontainer
 .DS_Store
 *.alive_connection
+
+# Leonardo test harness: build products and raw results (finished runs go to leonardo/runs/)
+leonardo/.deps/
+leonardo/results/
+build-leonardo/
+build-leonardo-log/
+__pycache__/
+leonardo/package/

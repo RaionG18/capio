@@ -1,0 +1,10 @@
+test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,reps,prod_agg_MBps,cons_agg_MBps,prod_proc_MBps,cons_proc_MBps,e2e_s,e2e_MBps,verified
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,4096,32,0,5,186.5 ± 21.0,103.6 ± 4.5,206.0 ± 25.4,109.4 ± 4.8,,,64/64
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,4096,32,1,5,458.0 ± 25.9,884.2 ± 87.1,598.8 ± 37.4,1613.2 ± 246.7,,,64/64
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,65536,32,0,5,365.1 ± 19.9,663.6 ± 33.5,450.9 ± 23.5,1008.9 ± 76.0,,,64/64
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,65536,32,1,5,434.3 ± 13.2,824.2 ± 37.2,560.1 ± 13.4,1426.5 ± 117.6,,,64/64
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,262144,32,0,5,374.8 ± 15.3,804.2 ± 48.7,464.9 ± 20.7,1393.4 ± 129.1,,,64/64
+seek_test,capio,io_uring,1,1,local,seq,64,8388608,262144,32,1,5,395.3 ± 12.0,873.5 ± 61.7,495.7 ± 16.3,1599.9 ± 189.6,,,64/64
+seek_test,capio,posix,1,1,local,seq,64,8388608,4096,32,0,5,470.8 ± 26.4,962.1 ± 76.8,647.7 ± 26.1,1869.9 ± 280.7,,,64/64
+seek_test,capio,posix,1,1,local,seq,64,8388608,65536,32,0,5,489.6 ± 41.5,927.2 ± 108.8,658.0 ± 56.4,1810.8 ± 329.0,,,64/64
+seek_test,capio,posix,1,1,local,seq,64,8388608,262144,32,0,5,495.1 ± 4.2,928.9 ± 53.5,663.2 ± 7.4,1756.7 ± 218.8,,,64/64

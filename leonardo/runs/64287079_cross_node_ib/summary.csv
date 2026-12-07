@@ -1,0 +1,11 @@
+test,config,engine,nodes,pairs,placement,mode,nfiles,fsize,chunk,qd,pos,reps,prod_agg_MBps,cons_agg_MBps,prod_proc_MBps,cons_proc_MBps,e2e_s,e2e_MBps,verified
+cross_node_ib,capio,io_uring,2,1,cross,conc,64,8388608,262144,32,0,5,589.3 ± 71.0,,362.3 ± 42.6,197.2 ± 19.5,1.892 ± 0.196,573.1 ± 67.8,128/128
+cross_node_ib,capio,io_uring,2,1,cross,seq,64,8388608,262144,32,0,5,711.4 ± 107.9,486.2 ± 52.4,454.0 ± 36.1,287.0 ± 34.7,,,128/128
+cross_node_ib,capio,io_uring,2,8,cross,conc,64,8388608,262144,32,0,5,572.6 ± 32.4,,37.2 ± 1.7,32.3 ± 1.1,15.929 ± 0.651,540.0 ± 22.4,1024/1024
+cross_node_ib,capio,io_uring,2,8,cross,seq,64,8388608,262144,32,0,5,2920.0 ± 360.0,1748.8 ± 47.5,218.9 ± 15.6,126.6 ± 7.8,,,1024/1024
+cross_node_ib,capio,posix,2,1,cross,conc,64,8388608,262144,32,0,5,740.8 ± 11.1,,477.7 ± 19.6,218.6 ± 8.5,1.582 ± 0.092,680.8 ± 41.2,128/128
+cross_node_ib,capio,posix,2,1,cross,seq,64,8388608,262144,32,0,5,815.6 ± 228.2,487.4 ± 112.7,602.2 ± 112.0,291.6 ± 79.7,,,128/128
+cross_node_ib,capio,posix,2,8,cross,conc,64,8388608,262144,32,0,5,1262.2 ± 213.9,,85.5 ± 14.3,46.9 ± 3.2,10.751 ± 0.828,803.2 ± 68.1,1024/1024
+cross_node_ib,capio,posix,2,8,cross,seq,64,8388608,262144,32,0,5,2950.9 ± 817.4,1825.7 ± 92.8,217.8 ± 53.2,125.0 ± 7.0,,,1024/1024
+cross_node_ib,fs-lustre,posix,2,1,cross,seq,64,8388608,262144,32,0,5,1010.9 ± 84.4,382.1 ± 98.9,529.3 ± 20.2,216.0 ± 50.7,,,128/128
+cross_node_ib,fs-lustre,posix,2,8,cross,seq,64,8388608,262144,32,0,5,7679.8 ± 211.8,2854.5 ± 457.3,517.3 ± 5.4,230.1 ± 28.0,,,1024/1024
