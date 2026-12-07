@@ -173,7 +173,8 @@ inline int32_t uring_capio_rw(const io_uring_sqe *sqe, const iovec *iov, int iov
     }
 
     off64_t saved = fd_table->offset(sqe->fd);
-    if (const CPResult_t moved = capio_lseek(sqe->fd, static_cast<off64_t>(sqe->off), SEEK_SET, tid);
+    if (const CPResult_t moved =
+            capio_lseek(sqe->fd, static_cast<off64_t>(sqe->off), SEEK_SET, tid);
         uring_result(moved) < 0) {
         return uring_result(moved);
     }
@@ -439,7 +440,7 @@ inline uint32_t uring_submit(CapioRing &ring, unsigned to_submit, long tid, bool
  * a CAPIO ring
  */
 inline CPResult_t capio_io_uring_enter(int ring_fd, unsigned to_submit, unsigned min_complete,
-                                    unsigned flags, const UringWaitArg &wait, long tid) {
+                                       unsigned flags, const UringWaitArg &wait, long tid) {
     START_LOG(tid, "call(ring_fd=%d, to_submit=%u, min_complete=%u, flags=0x%x)", ring_fd,
               to_submit, min_complete, flags);
 
@@ -496,7 +497,7 @@ inline bool uring_has_capio_fd(uint64_t fds, uint32_t count) {
  * CAPIO_TO_KERNEL if @p ring_fd is not a CAPIO ring
  */
 inline CPResult_t capio_io_uring_register(int ring_fd, unsigned opcode, void *arg, unsigned count,
-                                       long tid) {
+                                          long tid) {
     START_LOG(tid, "call(ring_fd=%d, opcode=%u, nr_args=%u)", ring_fd, opcode, count);
 
     const std::shared_ptr<CapioRing> ring = ring_table().find(ring_fd);
