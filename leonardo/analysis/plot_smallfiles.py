@@ -132,7 +132,7 @@ def main(argv):
          "Files held by the server (4 KiB each)", "Server CPU per file (ms)",
          "Small files: CAPIO server CPU time per file (mean and stddev over servers)\n"
          "(flat = constant cost per file; rising = cost grows with the file count)",
-         logy=True, styles=cpu_style)
+         styles=cpu_style)
     return 0
 
 
