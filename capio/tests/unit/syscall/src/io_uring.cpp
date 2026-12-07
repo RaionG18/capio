@@ -258,6 +258,26 @@ TEST(SystemCallTest, TestIoUringVectoredAtTheOffsetOfTheDescriptor) {
     EXPECT_EQ(unlink(PATHNAME), 0);
 }
 
+/*
+ * An offset past 2 GiB does not fit in the res of a CQE, but it is a valid offset: a read there
+ * reaches the end of the file, and the offset of the descriptor does not move.
+ */
+TEST(SystemCallTest, TestIoUringReadsAtAnOffsetPastTwoGiB) {
+    constexpr const char *PATHNAME = "test_io_uring_past_two_gib.txt";
+    Ring ring;
+    SKIP_WITHOUT_IO_URING_ON_CAPIO_FILES(ring)
+    write_file(PATHNAME, "data");
+    const int fd = open(PATHNAME, O_RDONLY);
+    ASSERT_NE(fd, -1);
+
+    char buffer[4];
+    EXPECT_EQ(ring.run(read_or_write(IORING_OP_READ, fd, buffer, 4, 3ULL << 30)), 0);
+    EXPECT_EQ(lseek(fd, 0, SEEK_CUR), 0);
+
+    EXPECT_EQ(close(fd), 0);
+    EXPECT_EQ(unlink(PATHNAME), 0);
+}
+
 TEST(SystemCallTest, TestIoUringOpensStatsAndClosesACapioFile) {
     constexpr const char *PATHNAME = "test_io_uring_open.txt";
     Ring ring;

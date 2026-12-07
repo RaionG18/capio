@@ -155,6 +155,10 @@ inline int32_t uring_result(const CPResult_t &res) {
     return static_cast<int32_t>(res.value_or(-EBADF));
 }
 
+/// @brief Whether what a capio_* function returns is an error. An offset past 2 GiB is not, though
+/// it does not fit in the res of a CQE: compare the whole value, not the uring_result.
+inline bool uring_failed(const CPResult_t &res) { return res.value_or(-EBADF) < 0; }
+
 /**
  * @brief A read or a write of a CAPIO file. capio_readv and capio_writev use the offset of the
  * descriptor: an SQE with an offset seeks there (which flushes the caches and tells the server),
@@ -175,11 +179,11 @@ inline int32_t uring_capio_rw(const io_uring_sqe *sqe, const iovec *iov, int iov
     off64_t saved = fd_table->offset(sqe->fd);
     if (const CPResult_t moved =
             capio_lseek(sqe->fd, static_cast<off64_t>(sqe->off), SEEK_SET, tid);
-        uring_result(moved) < 0) {
+        uring_failed(moved)) {
         return uring_result(moved);
     }
     int32_t res = transfer();
-    if (uring_result(capio_lseek(sqe->fd, saved, SEEK_SET, tid)) < 0) {
+    if (uring_failed(capio_lseek(sqe->fd, saved, SEEK_SET, tid))) {
         LOG("could not restore offset %ld on fd %d", saved, sqe->fd);
     }
     return res;
